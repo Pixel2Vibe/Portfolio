@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #1f1f1f;
+  color: #ffffff;
+  font-family: var(--font-mono);
+}
+
+/* Thin editor scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #181818;
+}
+::-webkit-scrollbar-thumb {
+  background: #2e2e2e;
+  border-radius: 999px;
+  border: 2px solid #181818;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d3d3d;
+}
+
+::selection {
+  background: rgba(247, 244, 190, 0.25);
+  color: #ffffff;
+}
+
+/* Diagonal hatch used inside the giant watermark glyphs (////////) */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -60deg,
+    rgba(255, 255, 255, 0.13) 0,
+    rgba(255, 255, 255, 0.13) 2px,
+    transparent 2px,
+    transparent 9px
+  );
+}
+
+/* Project screenshots: grayscale at rest, colorize + focus on hover */
+.shot {
+  filter: grayscale(1) contrast(1.02);
+  transition: filter 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group\/card:hover .shot {
+  filter: grayscale(0) contrast(1);
+  transform: scale(1.035);
+}
+
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: #ffffff;
+  -webkit-box-shadow: 0 0 0 1000px #181818 inset;
+  caret-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
