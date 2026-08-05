@@ -15,7 +15,7 @@ export const profile = {
   language: "English, Hindi",
   experienceYears: "2+ years of experience",
   email: "sudarshanmaurya23@gmail.com",
-  phone: "+91 91005 82909",
+  phone: "+91 84870 89488",
   status: "Open to new work",
   cvUrl: "/cv/Sudarshan-Maurya-CV.pdf",
   statusBarNote: "Delivered 3 projects, tackled 2 challenges",
