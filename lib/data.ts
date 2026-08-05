@@ -13,7 +13,7 @@ export const profile = {
     "UX/UI & Web designer based in Surat, crafting premium product experiences across security tools, apps, and client work. I care about typography, motion, and prototypes that actually run.",
   location: "Surat, India",
   language: "English, Hindi",
-  experienceYears: "2+ years of experience",
+  experienceYears: "3+ years of experience",
   email: "sudarshanmaurya23@gmail.com",
   phone: "+91 84870 89488",
   status: "Open to new work",
