@@ -31,7 +31,7 @@ export function SectionLabel({ children }: { children: string }) {
   }, [inView, reduce, full.length]);
 
   return (
-    <p ref={ref} className="mb-6 font-mono text-[12px] font-medium leading-[15.6px] text-muted">
+    <p data-build="text" ref={ref} className="mb-6 font-mono text-[12px] font-medium leading-[15.6px] text-muted">
       <span className="whitespace-pre">{full.slice(0, count)}</span>
       <span
         aria-hidden

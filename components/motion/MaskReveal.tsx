@@ -32,6 +32,7 @@ export function MaskLines({
             return (
               <span key={wi} className="inline-block overflow-hidden align-bottom">
                 <motion.span
+                  data-m=""
                   className="inline-block whitespace-pre"
                   initial={
                     reduce
@@ -89,6 +90,7 @@ export function WordsIn({
       {words.map((word, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.1em] -mb-[0.1em] align-bottom">
           <motion.span
+            data-m=""
             className={`inline-block whitespace-pre ${
               accentFrom !== undefined && i >= accentFrom
                 ? accentClassName ?? ""

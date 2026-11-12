@@ -78,3 +78,90 @@ textarea:-webkit-autofill {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Build intro (components/BuildIntro.tsx + lib/buildIntro.ts)
+   html.bi          intro mode: [data-build] content starts hidden
+   html.bi-pending  start screen showing (set before first paint)
+   html.bi-running  agents are building
+   [data-built]     set by the engine when an element is done
+   --------------------------------------------------------------------------- */
+html.bi [data-build]:not([data-built]) {
+  opacity: 0 !important;
+}
+html.bi [data-build] {
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* In intro mode the agents ARE the entrance, so the per-section Framer
+   reveals render in their final state instead of animating a second time. */
+html.bi [data-m] {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+/* The auto-scroll moves a few px per frame; smooth scrolling would fight it. */
+html.bi-running {
+  scroll-behavior: auto !important;
+}
+
+#bi-start {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  place-items: center;
+  background: #1f1f1f;
+}
+html.bi-pending #bi-start,
+#bi-start.bi-leaving {
+  display: grid;
+}
+#bi-start.bi-leaving {
+  pointer-events: none;
+  animation: biFadeOut 0.35s ease forwards;
+}
+@keyframes biFadeOut {
+  to { opacity: 0; }
+}
+
+#bi-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bi-outline {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  border: 1.5px solid;
+  overflow: hidden;
+  transition: opacity 0.32s ease;
+}
+.bi-label {
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 16px;
+  white-space: nowrap;
+  color: #ffffff;
+  transition: opacity 0.15s ease;
+}
+.bi-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  will-change: transform;
+  transition: opacity 0.4s ease;
+}
+.bi-cursor svg {
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}

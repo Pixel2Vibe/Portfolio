@@ -15,7 +15,7 @@ export function StatusBar() {
   useEffect(() => onStatusMessage(setMessage), []);
 
   return (
-    <footer className="fixed inset-x-0 bottom-0 z-50 flex h-[28px] items-center justify-between border-t border-line bg-chrome px-4 text-[11.5px] text-muted">
+    <footer data-build="text" className="fixed inset-x-0 bottom-0 z-50 flex h-[28px] items-center justify-between border-t border-line bg-chrome px-4 text-[11.5px] text-muted">
       <AnimatePresence mode="wait">
         <motion.span
           key={message ?? "default"}
@@ -33,6 +33,15 @@ export function StatusBar() {
         <span>UTF-8</span>
         <span>LF</span>
         <span className="text-muted">TSX</span>
+        {/* Replays the build intro (components/BuildIntro.tsx listens) */}
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new Event("build:replay"))}
+          className="text-muted transition-colors duration-200 hover:text-butter"
+          title="Watch the page build again"
+        >
+          ↻ rebuild
+        </button>
       </span>
     </footer>
   );

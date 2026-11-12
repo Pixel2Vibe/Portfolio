@@ -19,6 +19,7 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <RevealItem>
       <a
+        data-build="box"
         href={project.href}
         target="_blank"
         rel="noreferrer"
@@ -30,16 +31,16 @@ function ProjectCard({ project }: { project: Project }) {
       >
         {/* Header strip */}
         <div className="flex items-stretch justify-between border-b border-line">
-          <span className="flex items-center px-4 py-3.5 font-mono text-[13px] font-medium text-fg">
+          <span data-build="text" className="flex items-center px-4 py-3.5 font-mono text-[13px] font-medium text-fg">
             {project.domain}
           </span>
-          <span className="grid w-[46px] place-items-center border-l border-line text-butter">
+          <span data-build="box" className="grid w-[46px] place-items-center border-l border-line text-butter">
             <IconArrow className="h-[18px] w-[18px] transition-transform duration-300 ease-out group-hover/card:-rotate-45" />
           </span>
         </div>
 
         {/* Screenshot */}
-        <div className="overflow-hidden">
+        <div data-build="box" className="overflow-hidden">
           <img
             src={project.image}
             alt={project.alt}
@@ -58,7 +59,7 @@ export function FeaturedWork() {
       <div className="flex items-end justify-between">
         <SectionLabel>Featured work</SectionLabel>
         {/* grid / list view glyphs, as in the Figma header */}
-        <div aria-hidden className="mb-6 flex items-center gap-2 text-gutter">
+        <div data-build="box" aria-hidden className="mb-6 flex items-center gap-2 text-gutter">
           <span className="grid grid-cols-2 gap-[2px]">
             {Array.from({ length: 4 }, (_, i) => (
               <span key={i} className="h-[5px] w-[5px] bg-soft" />
@@ -79,11 +80,12 @@ export function FeaturedWork() {
       </RevealGroup>
 
       <Reveal direction="up" delay={0.1} className="mt-10 flex flex-col items-end gap-3">
-        <p className="text-right font-mono text-[12px] leading-relaxed text-muted">
+        <p data-build="text" className="text-right font-mono text-[12px] leading-relaxed text-muted">
           Explore the full collection of my
           <br /> design and development work.
         </p>
         <a
+          data-build="text"
           href="#work"
           className="group border border-line bg-fg px-4 py-2.5 font-mono text-[12.5px] font-medium text-chrome transition-transform duration-200 hover:-translate-y-0.5"
         >

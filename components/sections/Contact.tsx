@@ -46,15 +46,16 @@ export function Contact() {
 
       <div className="grid grid-cols-1 gap-12 md:grid-cols-[0.85fr_1.15fr]">
         <div>
-          <h2 className="font-display text-4xl font-bold leading-[1.15] tracking-tight md:text-[44px]">
+          <h2 data-build="text" className="font-display text-4xl font-bold leading-[1.15] tracking-tight md:text-[44px]">
             <WordsIn text="Let's Work Together" wordClassName="text-fg" />
           </h2>
           <Reveal direction="up" delay={0.15}>
-            <p className="mt-6 max-w-xs font-mono text-[13px] font-medium leading-[1.7] text-muted">
+            <p data-build="text" className="mt-6 max-w-xs font-mono text-[13px] font-medium leading-[1.7] text-muted">
               Have a project in mind or just want to say hi? Drop a message
               and I&apos;ll get back within a day.
             </p>
             <a
+              data-build="text"
               href={`mailto:${profile.email}`}
               className="mt-5 inline-block font-mono text-[13px] text-butter underline-offset-4 hover:underline"
             >
@@ -75,17 +76,17 @@ export function Contact() {
               className="hidden"
             />
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <label className="flex flex-col gap-2">
+              <label data-build="text" className="flex flex-col gap-2">
                 <span className="font-mono text-[12px] text-muted">First name*</span>
                 <input name="firstName" required placeholder="John" className={field} />
               </label>
-              <label className="flex flex-col gap-2">
+              <label data-build="text" className="flex flex-col gap-2">
                 <span className="font-mono text-[12px] text-muted">Last name</span>
                 <input name="lastName" placeholder="Doe" className={field} />
               </label>
             </div>
 
-            <label className="flex flex-col gap-2">
+            <label data-build="text" className="flex flex-col gap-2">
               <span className="font-mono text-[12px] text-muted">Email address*</span>
               <input
                 name="email"
@@ -96,7 +97,7 @@ export function Contact() {
               />
             </label>
 
-            <label className="flex flex-col gap-2">
+            <label data-build="text" className="flex flex-col gap-2">
               <span className="font-mono text-[12px] text-muted">Subject*</span>
               <input
                 name="subject"
@@ -106,7 +107,7 @@ export function Contact() {
               />
             </label>
 
-            <label className="flex flex-col gap-2">
+            <label data-build="text" className="flex flex-col gap-2">
               <span className="font-mono text-[12px] text-muted">Message*</span>
               <textarea
                 name="message"
@@ -119,6 +120,7 @@ export function Contact() {
 
             <div className="flex items-center gap-4">
               <button
+                data-build="text"
                 type="submit"
                 disabled={status === "sending"}
                 className="group relative shrink-0 overflow-hidden whitespace-nowrap bg-fg px-5 py-3 font-mono text-[12.5px] font-medium text-chrome transition-transform duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"

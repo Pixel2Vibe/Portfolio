@@ -13,11 +13,12 @@ export function IndexNav() {
 
   return (
     <nav className="flex h-full flex-col gap-0.5 border-l border-line bg-chrome p-6">
-      <p className="mb-4 text-[12px] font-medium text-gutter">Index</p>
+      <p data-build="text" className="mb-4 text-[12px] font-medium text-gutter">Index</p>
       {nav.map((item) => {
         const isActive = active === item.id;
         return (
           <a
+            data-build="text"
             key={item.id}
             href={`#${item.id}`}
             className={`relative py-[7px] pl-4 text-[12.5px] transition-colors duration-200 ${

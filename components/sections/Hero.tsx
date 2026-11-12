@@ -11,11 +11,13 @@ export function Hero() {
       <SectionLabel>Hero section</SectionLabel>
 
       {/* 92px Geist Bold, leading 101.2px — exact Figma values at desktop */}
-      <h1 className="max-w-[700px] font-display text-[13.5vw] font-bold leading-[1.1] text-fg sm:text-6xl md:text-7xl lg:text-[92px]">
+      <h1 data-build="text" className="max-w-[700px] font-display text-[13.5vw] font-bold leading-[1.1] text-fg sm:text-6xl md:text-7xl lg:text-[92px]">
         <MaskLines lines={profile.headlineLines} />
       </h1>
 
       <motion.p
+        data-build="text"
+        data-m=""
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.65 }}

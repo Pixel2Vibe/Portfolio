@@ -46,7 +46,7 @@ function CountUp({ to }: { to: number }) {
 function ToolCell({ tool }: { tool: Tool }) {
   return (
     <RevealItem>
-      <div className="group relative flex h-[160px] flex-col justify-between border-b border-r border-line bg-cell p-5 transition-colors duration-300 hover:bg-[#242424]">
+      <div data-build="text" className="group relative flex h-[160px] flex-col justify-between border-b border-r border-line bg-cell p-5 transition-colors duration-300 hover:bg-[#242424]">
         <span className="font-mono text-[12px] font-medium text-soft">
           {tool.name}
         </span>
@@ -81,7 +81,7 @@ export function TechStack() {
         ))}
         {/* trailing empty cells complete the 6×2 grid, as in Figma */}
         {Array.from({ length: 3 }, (_, i) => (
-          <div key={`empty-${i}`} className="hidden h-[160px] border-b border-r border-line bg-cell lg:block" />
+          <div data-build="box" key={`empty-${i}`} className="hidden h-[160px] border-b border-r border-line bg-cell lg:block" />
         ))}
       </RevealGroup>
     </section>

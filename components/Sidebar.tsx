@@ -29,23 +29,23 @@ export function Sidebar() {
     <aside className="flex h-full flex-col gap-6 border-b border-line bg-chrome p-6 md:border-b-0 md:border-r">
       {/* Identity */}
       <div className="flex items-center gap-3">
-        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-paper text-[13px] font-semibold text-butter ring-1 ring-line">
+        <div data-build="box" className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-paper text-[13px] font-semibold text-butter ring-1 ring-line">
           {initials(profile.name)}
         </div>
         <div className="min-w-0">
-          <p className="truncate font-mono text-[14px] font-semibold leading-tight text-fg">
+          <p data-build="text" className="truncate font-mono text-[14px] font-semibold leading-tight text-fg">
             {profile.name}
           </p>
-          <p className="text-[12px] text-muted">{profile.role}</p>
+          <p data-build="text" className="text-[12px] text-muted">{profile.role}</p>
         </div>
       </div>
 
-      <p className="text-[13px] leading-[1.65] text-soft">{profile.bio}</p>
+      <p data-build="text" className="text-[13px] leading-[1.65] text-soft">{profile.bio}</p>
 
       {/* Detail rows */}
       <ul className="flex flex-col gap-3.5 text-[12.5px]">
         {rows.map((r, i) => (
-          <li key={i} className="flex items-center gap-2.5 text-muted">
+          <li data-build="text" key={i} className="flex items-center gap-2.5 text-muted">
             <span className="shrink-0 text-gutter">{r.icon}</span>
             {r.href ? (
               <a href={r.href} className="truncate transition-colors duration-200 hover:text-butter">
@@ -60,6 +60,7 @@ export function Sidebar() {
 
       {/* Download CV */}
       <a
+        data-build="text"
         href={profile.cvUrl}
         className="group inline-flex w-fit items-center gap-2 border border-line bg-paper px-3.5 py-2 text-[12.5px] text-soft transition-colors duration-200 hover:border-butter/40 hover:text-fg"
       >
@@ -71,12 +72,14 @@ export function Sidebar() {
 
       <div className="mt-auto flex flex-col gap-2.5 pt-2">
         <a
+          data-build="text"
           href="#contact"
           className="border border-line bg-transparent px-4 py-2.5 text-center text-[12.5px] text-soft transition-colors duration-200 hover:border-fg/40 hover:text-fg"
         >
           Schedule a call
         </a>
         <a
+          data-build="text"
           href="#contact"
           className="group relative overflow-hidden bg-fg px-4 py-2.5 text-center text-[12.5px] font-medium text-chrome transition-transform duration-200 hover:-translate-y-0.5"
         >

@@ -12,13 +12,15 @@ export function WhatIDo() {
       <div className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
         {services.map((group, gi) => (
           <Reveal key={group.title} direction="up" delay={gi * 0.08}>
-            <h3 className="mb-5 font-mono text-[14px] font-semibold text-fg">
+            <h3 data-build="text" className="mb-5 font-mono text-[14px] font-semibold text-fg">
               {group.index}.{" "}
               <span className="text-soft">{group.title}</span>
             </h3>
             <RevealGroup as="ul" className="flex flex-col gap-3" stagger={0.05}>
+              {/* each bullet is its own task: lists read best built line by line */}
               {group.items.map((item) => (
                 <RevealItem
+                  build="text"
                   as="li"
                   key={item}
                   className="flex items-start gap-2.5 font-mono text-[12.5px] font-medium leading-[1.6] text-muted"

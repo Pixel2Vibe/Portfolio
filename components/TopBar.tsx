@@ -17,7 +17,7 @@ export function TopBar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex h-[34px] items-stretch justify-between border-b border-line bg-chrome text-[12px] text-muted">
-      <span className="hidden items-center border-r border-line px-4 text-soft sm:flex">
+      <span data-build="text" className="hidden items-center border-r border-line px-4 text-soft sm:flex">
         {profile.greeting}
       </span>
 
@@ -27,6 +27,7 @@ export function TopBar() {
           const isActive = active === item.id;
           return (
             <a
+              data-build="text"
               key={item.id}
               href={`#${item.id}`}
               className={`relative flex items-center border-r border-line px-4 transition-colors duration-200 ${
@@ -47,7 +48,7 @@ export function TopBar() {
         })}
       </nav>
 
-      <div className="ml-auto hidden items-center gap-3 pr-4 sm:flex">
+      <div data-build="text" className="ml-auto hidden items-center gap-3 pr-4 sm:flex">
         <span className="hidden items-center gap-1.5 md:flex">
           <span className="h-1.5 w-1.5 rounded-full bg-mint animate-pulseDot" />
           <span className="text-mint">{profile.status}</span>

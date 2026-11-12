@@ -42,6 +42,7 @@ export function Reveal({
 
   return (
     <MotionTag
+      data-m=""
       className={className}
       initial={{ opacity: 0, ...o }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
@@ -72,6 +73,7 @@ export function RevealGroup({
   const MotionTag = motion[as] as typeof motion.div;
   return (
     <MotionTag
+      data-m=""
       className={className}
       initial="hidden"
       whileInView="show"
@@ -99,15 +101,20 @@ export function RevealItem({
   children,
   className,
   as = "div",
+  build,
 }: {
   children: ReactNode;
   className?: string;
   as?: "div" | "li" | "span";
+  /** Optional build-intro task type (see lib/buildIntro.ts). */
+  build?: "text" | "box";
 }) {
   const reduce = useReducedMotion();
   const MotionTag = motion[as] as typeof motion.div;
   return (
     <MotionTag
+      data-m=""
+      data-build={build}
       className={className}
       variants={
         reduce

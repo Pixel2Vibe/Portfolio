@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, IBM_Plex_Mono } from "next/font/google";
 import { profile } from "@/lib/data";
+import { BuildIntro } from "@/components/BuildIntro";
+import { buildIntroBootScript } from "@/lib/buildIntroBoot";
 import "./globals.css";
 
 const mono = IBM_Plex_Mono({
@@ -39,8 +41,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${mono.variable} ${display.variable}`}>
-      <body className="antialiased">{children}</body>
+    // suppressHydrationWarning: the boot script adds intro classes to <html>
+    // before React hydrates, which is intentional.
+    <html lang="en" className={`${mono.variable} ${display.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: buildIntroBootScript }} />
+      </head>
+      <body className="antialiased">
+        {children}
+        <BuildIntro />
+      </body>
     </html>
   );
 }

@@ -19,6 +19,7 @@ export function Testimonials() {
     <section id="words" ref={ref} className="relative scroll-mt-24 pt-[140px]">
       {/* WORDS MATTER watermark with hatch overlay, drifting on scroll */}
       <motion.div
+        data-build="box"
         style={{ x: xWords }}
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-12 select-none text-center font-display text-[15vw] font-bold leading-[0.92] tracking-tight text-[#2b2b2b]/80 lg:text-[150px]"
@@ -33,7 +34,7 @@ export function Testimonials() {
           <SectionLabel>What clients say</SectionLabel>
         </div>
 
-        <h2 className="text-center font-display text-4xl font-bold tracking-tight md:text-[44px] md:leading-[1.2]">
+        <h2 data-build="text" className="text-center font-display text-4xl font-bold tracking-tight md:text-[44px] md:leading-[1.2]">
           <WordsIn
             text="Feedback That Fuels Me"
             wordClassName="text-fg"
@@ -48,12 +49,12 @@ export function Testimonials() {
         >
           {testimonials.map((t) => (
             <RevealItem key={t.name}>
-              <figure className="flex h-full flex-col justify-between border border-line bg-chrome/70 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-[#3d3d3d]">
-                <blockquote className="font-mono text-[12.5px] font-medium leading-[1.7] text-soft">
+              <figure data-build="box" className="flex h-full flex-col justify-between border border-line bg-chrome/70 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-[#3d3d3d]">
+                <blockquote data-build="text" className="font-mono text-[12.5px] font-medium leading-[1.7] text-soft">
                   <span className="mr-1 text-butter">&ldquo;</span>
                   {t.quote}
                 </blockquote>
-                <figcaption className="mt-6 border-t border-line pt-4">
+                <figcaption data-build="text" className="mt-6 border-t border-line pt-4">
                   <p className="font-mono text-[12.5px] font-semibold text-fg">
                     {t.name}
                   </p>
