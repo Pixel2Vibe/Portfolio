@@ -3,19 +3,16 @@
 export const SEEN_KEY = "bi-seen-v1";
 
 /**
- * Runs BEFORE first paint (inlined in <head>). Decides whether this visit gets
- * the intro and hides [data-build] content right away, so there is no flash
- * of the finished page before the start screen.
+ * Runs BEFORE first paint (inlined in <head>). Hides [data-build] content right
+ * away so there is no flash of the finished page before the cursors build it.
  *
- * Intro plays when: first visit, or ?build in the URL (handy for testing).
+ * Intro plays on EVERY visit (auto-play), so returning visitors see it too.
  * Never plays with prefers-reduced-motion.
  * Safety net: if the app hasn't hydrated within 5s, show the page anyway.
  */
 export const buildIntroBootScript = `(function(){try{
 var d=document.documentElement;
-var force=/[?&]build\\b/.test(location.search);
-var seen=false;try{seen=!!localStorage.getItem('${SEEN_KEY}')}catch(e){}
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!rm&&(force||!seen)){d.classList.add('bi','bi-pending');
+if(!rm){d.classList.add('bi','bi-pending');
 setTimeout(function(){if(!window.__biReady){d.classList.remove('bi','bi-pending')}},5000);}
 }catch(e){}})();`;
